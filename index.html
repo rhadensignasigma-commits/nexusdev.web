@@ -1,0 +1,1547 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>NexusDev — Future Technology. Real Business Growth.</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;800;900&family=Inter:wght@300;400;500;600&family=Space+Grotesk:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --c-bg:#050816;
+  --c-blue:#00D4FF;
+  --c-purple:#5B4DFF;
+  --c-accent:#7DF9FF;
+  --c-white:#E8F4FF;
+  --c-muted:rgba(232,244,255,0.5);
+  --c-panel:rgba(0,30,60,0.45);
+  --font-display:'Orbitron',sans-serif;
+  --font-body:'Space Grotesk',sans-serif;
+}
+html{scroll-behavior:smooth}
+body{
+  background:var(--c-bg);
+  color:var(--c-white);
+  font-family:var(--font-body);
+  overflow-x:hidden;
+  line-height:1.6;
+}
+
+/* ═══ SKY CANVAS ═══ */
+#sky{
+  position:fixed;
+  inset:0;
+  z-index:0;
+  pointer-events:none;
+}
+
+/* ═══ SCANLINES ═══ */
+body::after{
+  content:'';
+  position:fixed;
+  inset:0;
+  background:repeating-linear-gradient(
+    0deg,transparent,transparent 2px,
+    rgba(0,212,255,0.013) 2px,
+    rgba(0,212,255,0.013) 3px
+  );
+  pointer-events:none;
+  z-index:500;
+}
+
+/* ═══ NAV ═══ */
+#nav{
+  position:fixed;top:0;left:0;right:0;
+  z-index:300;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:1rem 3rem;
+  background:rgba(5,8,22,0.6);
+  backdrop-filter:blur(24px);
+  border-bottom:1px solid rgba(0,212,255,0.1);
+  transition:background .3s;
+}
+.nav-logo{
+  font-family:var(--font-display);
+  font-weight:900;font-size:1.25rem;letter-spacing:.18em;
+  background:linear-gradient(90deg,var(--c-blue),var(--c-accent));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  text-shadow:none;
+}
+.nav-links{display:flex;gap:2rem;list-style:none}
+.nav-links a{
+  color:var(--c-muted);text-decoration:none;
+  font-size:.82rem;letter-spacing:.08em;font-family:var(--font-display);font-weight:400;
+  transition:color .2s;
+}
+.nav-links a:hover{color:var(--c-blue)}
+.nav-btn{
+  padding:.5rem 1.4rem;
+  background:transparent;
+  border:1px solid var(--c-blue);
+  border-radius:4px;
+  color:var(--c-blue);
+  font-family:var(--font-display);font-size:.72rem;font-weight:700;letter-spacing:.1em;
+  text-decoration:none;cursor:pointer;
+  transition:all .25s;
+  box-shadow:0 0 14px rgba(0,212,255,0.2);
+}
+.nav-btn:hover{
+  background:var(--c-blue);color:var(--c-bg);
+  box-shadow:0 0 28px rgba(0,212,255,0.5);
+}
+
+/* ═══ HERO ═══ */
+#hero{
+  position:relative;z-index:10;
+  min-height:100vh;
+  display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+  text-align:center;
+  padding:10rem 1.5rem 6rem;
+  overflow:hidden;
+}
+
+/* Volumetric fog layer */
+#hero::before{
+  content:'';
+  position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse 80% 60% at 50% 70%, rgba(0,60,120,0.35) 0%, transparent 70%),
+    radial-gradient(ellipse 60% 40% at 30% 80%, rgba(91,77,255,0.15) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 40% at 70% 80%, rgba(0,212,255,0.1) 0%, transparent 60%);
+  pointer-events:none;
+}
+
+.hero-eyebrow{
+  font-family:var(--font-display);
+  font-size:.7rem;letter-spacing:.35em;
+  color:var(--c-blue);text-transform:uppercase;
+  margin-bottom:2rem;
+  opacity:.9;
+  animation:fadeDown .8s ease both;
+}
+
+/* Holographic logo ring */
+.holo-ring{
+  position:relative;
+  width:180px;height:180px;
+  margin:0 auto 2.5rem;
+  animation:fadeDown .9s .1s ease both;
+}
+.holo-ring svg{
+  position:absolute;inset:0;
+  animation:spinRing 12s linear infinite;
+}
+.holo-ring svg.rev{animation-direction:reverse;animation-duration:8s}
+.logo-core{
+  position:absolute;inset:20px;
+  border-radius:50%;
+  background:radial-gradient(circle,rgba(0,212,255,0.12) 0%,rgba(91,77,255,0.08) 60%,transparent 100%);
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--font-display);font-size:1.6rem;font-weight:900;
+  letter-spacing:.15em;
+  color:var(--c-blue);
+  text-shadow:0 0 20px rgba(0,212,255,0.8),0 0 40px rgba(0,212,255,0.4);
+  animation:pulseLogo 3s ease-in-out infinite;
+}
+@keyframes spinRing{to{transform:rotate(360deg)}}
+@keyframes pulseLogo{
+  0%,100%{text-shadow:0 0 20px rgba(0,212,255,0.8),0 0 40px rgba(0,212,255,0.4)}
+  50%{text-shadow:0 0 30px rgba(0,212,255,1),0 0 70px rgba(0,212,255,0.6),0 0 100px rgba(0,212,255,0.3)}
+}
+
+.hero-title{
+  font-family:var(--font-display);
+  font-weight:900;
+  font-size:clamp(2.8rem,7vw,5.5rem);
+  line-height:1.05;letter-spacing:.04em;
+  margin-bottom:1.5rem;
+  animation:fadeUp .9s .2s ease both;
+}
+.hero-title .grad{
+  background:linear-gradient(135deg,var(--c-blue) 0%,var(--c-accent) 40%,var(--c-purple) 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  filter:drop-shadow(0 0 20px rgba(0,212,255,0.5));
+}
+
+.hero-sub{
+  max-width:580px;margin:0 auto;
+  color:var(--c-muted);font-size:1.05rem;line-height:1.75;
+  animation:fadeUp .9s .35s ease both;
+}
+
+.hero-ctas{
+  margin-top:2.8rem;
+  display:flex;gap:1rem;flex-wrap:wrap;justify-content:center;
+  animation:fadeUp .9s .45s ease both;
+}
+
+.btn-neon{
+  position:relative;
+  display:inline-flex;align-items:center;gap:.6rem;
+  padding:1rem 2.4rem;
+  background:linear-gradient(135deg,var(--c-blue),var(--c-purple));
+  border:none;border-radius:6px;
+  color:#fff;font-family:var(--font-display);font-size:.78rem;font-weight:700;letter-spacing:.12em;
+  text-decoration:none;cursor:pointer;
+  box-shadow:0 0 30px rgba(0,212,255,0.4),0 0 8px rgba(91,77,255,0.3),inset 0 1px 0 rgba(255,255,255,0.15);
+  transition:transform .2s,box-shadow .2s;
+  overflow:hidden;
+}
+.btn-neon::before{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,rgba(255,255,255,0.1),transparent);
+  pointer-events:none;
+}
+.btn-neon:hover{
+  transform:translateY(-3px);
+  box-shadow:0 0 50px rgba(0,212,255,0.65),0 0 20px rgba(91,77,255,0.5),inset 0 1px 0 rgba(255,255,255,0.2);
+}
+.btn-outline{
+  display:inline-flex;align-items:center;gap:.6rem;
+  padding:1rem 2rem;
+  background:rgba(0,212,255,0.05);
+  border:1px solid rgba(0,212,255,0.35);
+  border-radius:6px;
+  color:var(--c-blue);font-family:var(--font-display);font-size:.78rem;font-weight:600;letter-spacing:.1em;
+  text-decoration:none;cursor:pointer;
+  transition:all .25s;
+}
+.btn-outline:hover{background:rgba(0,212,255,0.12);border-color:var(--c-blue);box-shadow:0 0 20px rgba(0,212,255,0.2)}
+
+.hero-stats{
+  margin-top:4rem;
+  display:flex;gap:3rem;justify-content:center;flex-wrap:wrap;
+  animation:fadeUp .9s .55s ease both;
+}
+.stat{display:flex;flex-direction:column;align-items:center;gap:.3rem}
+.stat-n{
+  font-family:var(--font-display);font-size:1.8rem;font-weight:800;
+  color:var(--c-blue);
+  text-shadow:0 0 20px rgba(0,212,255,0.5);
+}
+.stat-l{font-size:.72rem;color:var(--c-muted);letter-spacing:.1em;text-transform:uppercase}
+
+/* scroll indicator */
+.scroll-hint{
+  position:absolute;bottom:2.5rem;left:50%;transform:translateX(-50%);
+  display:flex;flex-direction:column;align-items:center;gap:.5rem;
+  opacity:.5;animation:bounce 2s ease-in-out infinite;
+}
+.scroll-hint span{font-size:.65rem;letter-spacing:.15em;color:var(--c-blue);font-family:var(--font-display)}
+.scroll-arrow{width:20px;height:30px;border:1px solid rgba(0,212,255,0.4);border-radius:10px;position:relative}
+.scroll-arrow::after{
+  content:'';position:absolute;top:5px;left:50%;transform:translateX(-50%);
+  width:4px;height:8px;background:var(--c-blue);border-radius:2px;
+  animation:scrollDot 1.5s ease-in-out infinite;
+}
+@keyframes scrollDot{0%{top:5px;opacity:1}100%{top:16px;opacity:0}}
+@keyframes bounce{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(6px)}}
+
+/* ═══ SECTION SHARED ═══ */
+.section{position:relative;z-index:10}
+.inner{max-width:1100px;margin:0 auto;padding:7rem 1.5rem}
+.s-eye{
+  font-family:var(--font-display);font-size:.65rem;letter-spacing:.35em;
+  color:var(--c-blue);text-transform:uppercase;margin-bottom:.8rem;
+}
+.s-title{
+  font-family:var(--font-display);font-weight:800;
+  font-size:clamp(1.7rem,3.5vw,2.5rem);line-height:1.15;
+  margin-bottom:.8rem;
+}
+.s-sub{color:var(--c-muted);max-width:520px;font-size:.95rem}
+.divider{
+  width:60px;height:2px;
+  background:linear-gradient(90deg,var(--c-blue),var(--c-purple));
+  border-radius:2px;margin:.9rem 0 0;
+  box-shadow:0 0 12px rgba(0,212,255,0.5);
+}
+
+/* ═══ MASALAH ═══ */
+#masalah{background:linear-gradient(180deg,var(--c-bg) 0%,rgba(0,8,30,1) 100%);border-top:1px solid rgba(0,212,255,0.07)}
+.m-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1.4rem;margin-top:3rem}
+.m-card{
+  background:var(--c-panel);
+  border:1px solid rgba(0,212,255,0.1);
+  border-radius:14px;padding:2rem 1.6rem;
+  backdrop-filter:blur(16px);
+  transition:border-color .3s,transform .3s,box-shadow .3s;
+  will-change:transform;
+}
+.m-card:hover{
+  border-color:rgba(0,212,255,0.4);transform:translateY(-6px);
+  box-shadow:0 20px 50px rgba(0,212,255,0.08),0 0 30px rgba(0,212,255,0.05);
+}
+.m-icon{font-size:2.2rem;display:block;margin-bottom:1rem}
+.m-card h3{
+  font-family:var(--font-display);font-size:.82rem;font-weight:700;letter-spacing:.06em;
+  color:var(--c-blue);margin-bottom:.5rem;
+}
+.m-card p{font-size:.88rem;color:var(--c-muted);line-height:1.7}
+
+/* ═══ STEPS ═══ */
+#steps{background:var(--c-bg)}
+.steps-wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.4rem;margin-top:3.5rem}
+.step{
+  position:relative;
+  background:rgba(0,15,40,0.6);
+  border:1px solid rgba(91,77,255,0.2);
+  border-radius:16px;padding:2rem 1.6rem 1.8rem;
+  backdrop-filter:blur(14px);
+  overflow:hidden;
+  transition:border-color .3s,transform .3s;
+}
+.step::after{
+  content:'';position:absolute;
+  top:-50px;right:-50px;width:130px;height:130px;
+  background:radial-gradient(circle,rgba(91,77,255,0.15),transparent 70%);
+  pointer-events:none;
+}
+.step:hover{border-color:rgba(0,212,255,0.45);transform:translateY(-5px)}
+.step-n{
+  font-family:var(--font-display);font-size:2.8rem;font-weight:900;line-height:1;
+  background:linear-gradient(135deg,var(--c-blue),var(--c-purple));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  margin-bottom:1rem;
+}
+.step h3{font-family:var(--font-display);font-size:.8rem;font-weight:700;letter-spacing:.08em;margin-bottom:.6rem}
+.step p{font-size:.87rem;color:var(--c-muted);line-height:1.65}
+.step-tag{
+  display:inline-block;margin-top:1.1rem;
+  padding:.28rem .8rem;
+  background:rgba(0,212,255,0.08);
+  border:1px solid rgba(0,212,255,0.22);
+  border-radius:50px;
+  font-size:.68rem;color:var(--c-blue);letter-spacing:.1em;font-family:var(--font-display);
+}
+
+/* ═══ FEATURES ═══ */
+#features{background:linear-gradient(180deg,var(--c-bg),rgba(0,8,30,1));border-top:1px solid rgba(0,212,255,0.06)}
+.feat-split{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center;margin-top:3rem}
+@media(max-width:768px){.feat-split{grid-template-columns:1fr;gap:2.5rem}}
+.feat-list{list-style:none;display:flex;flex-direction:column;gap:1.4rem}
+.feat-item{display:flex;gap:1rem;align-items:flex-start}
+.feat-dot{
+  flex-shrink:0;width:6px;height:6px;border-radius:50%;margin-top:.55rem;
+  background:linear-gradient(135deg,var(--c-blue),var(--c-purple));
+  box-shadow:0 0 10px rgba(0,212,255,0.7);
+}
+.feat-item h4{font-family:var(--font-display);font-size:.78rem;font-weight:700;letter-spacing:.07em;margin-bottom:.3rem}
+.feat-item p{font-size:.86rem;color:var(--c-muted)}
+
+/* Dashboard mockup */
+.dash{
+  background:rgba(0,15,40,0.65);
+  border:1px solid rgba(0,212,255,0.18);
+  border-radius:18px;padding:1.6rem;
+  backdrop-filter:blur(20px);
+  box-shadow:0 0 80px rgba(0,212,255,0.06),inset 0 1px 0 rgba(255,255,255,0.04);
+  position:relative;overflow:hidden;
+}
+.dash::before{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,rgba(0,212,255,0.03),rgba(91,77,255,0.03));
+  pointer-events:none;
+}
+.dash-bar{display:flex;align-items:center;gap:.5rem;margin-bottom:1.3rem}
+.dash-dot{width:9px;height:9px;border-radius:50%}
+.db-r{background:#FF5F57}.db-y{background:#FEBC2E}.db-g{background:#28C840}
+.dash-title-bar{
+  margin-left:.8rem;flex:1;height:7px;border-radius:4px;
+  background:rgba(0,212,255,0.12);
+}
+.dash-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:.8rem;margin-bottom:1rem}
+.d-stat{
+  background:rgba(0,212,255,0.07);border:1px solid rgba(0,212,255,0.12);
+  border-radius:10px;padding:.9rem .7rem;text-align:center;
+}
+.d-stat .dn{font-family:var(--font-display);font-size:.95rem;font-weight:700;color:var(--c-blue)}
+.d-stat .dl{font-size:.62rem;color:var(--c-muted);margin-top:.2rem}
+.d-line{height:7px;border-radius:4px;background:rgba(0,212,255,0.12);margin-bottom:.6rem}
+.d-line.a{background:linear-gradient(90deg,var(--c-blue),var(--c-purple));opacity:.7}
+.d-line.w90{width:90%}.d-line.w70{width:70%}.d-line.w55{width:55%}.d-line.w80{width:80%}
+.d-chart{
+  height:60px;display:flex;align-items:flex-end;gap:4px;margin-top:1rem;
+  padding:.5rem;background:rgba(0,0,0,0.2);border-radius:8px;
+}
+.d-bar{
+  flex:1;border-radius:3px 3px 0 0;
+  background:linear-gradient(180deg,var(--c-blue),rgba(0,212,255,0.2));
+  transition:height .3s;
+}
+
+/* ═══ TESTIMONIALS ═══ */
+#testi{background:var(--c-bg);border-top:1px solid rgba(91,77,255,0.08)}
+.t-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.4rem;margin-top:3rem}
+.t-card{
+  background:var(--c-panel);border:1px solid rgba(0,212,255,0.1);
+  border-radius:14px;padding:1.8rem;
+  backdrop-filter:blur(14px);
+  transition:border-color .3s,transform .3s;
+}
+.t-card:hover{border-color:rgba(0,212,255,0.3);transform:translateY(-4px)}
+.t-stars{color:#FFD700;margin-bottom:.9rem;font-size:.95rem;letter-spacing:.1em}
+.t-q{font-size:.9rem;line-height:1.75;color:var(--c-white);margin-bottom:1.2rem;font-style:italic;opacity:.9}
+.t-auth{display:flex;align-items:center;gap:.9rem}
+.t-av{
+  width:40px;height:40px;border-radius:50%;flex-shrink:0;
+  background:linear-gradient(135deg,var(--c-blue),var(--c-purple));
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--font-display);font-weight:700;font-size:.78rem;
+  box-shadow:0 0 14px rgba(0,212,255,0.3);
+}
+.t-name{font-weight:600;font-size:.85rem}
+.t-role{font-size:.75rem;color:var(--c-muted)}
+
+/* ═══ ORDER / FORM ═══ */
+#order{
+  background:linear-gradient(180deg,var(--c-bg),rgba(0,5,20,1));
+  border-top:1px solid rgba(0,212,255,0.08);
+}
+.order-inner{max-width:660px;margin:0 auto;padding:7rem 1.5rem;text-align:center}
+.glass-card{
+  background:rgba(0,20,50,0.5);
+  border:1px solid rgba(0,212,255,0.2);
+  border-radius:20px;padding:3rem 2.5rem;
+  backdrop-filter:blur(24px);
+  box-shadow:
+    0 0 100px rgba(0,212,255,0.06),
+    0 0 40px rgba(91,77,255,0.05),
+    inset 0 1px 0 rgba(255,255,255,0.04);
+  margin-top:3rem;position:relative;overflow:hidden;
+}
+.glass-card::before{
+  content:'';position:absolute;
+  top:-100px;left:-100px;
+  width:300px;height:300px;
+  background:radial-gradient(circle,rgba(0,212,255,0.07),transparent 70%);
+  pointer-events:none;
+}
+.glass-card::after{
+  content:'';position:absolute;
+  bottom:-80px;right:-80px;
+  width:250px;height:250px;
+  background:radial-gradient(circle,rgba(91,77,255,0.07),transparent 70%);
+  pointer-events:none;
+}
+.f-row{margin-bottom:1.3rem;text-align:left;position:relative;z-index:1}
+.f-label{
+  display:block;font-family:var(--font-display);font-size:.68rem;
+  letter-spacing:.15em;color:var(--c-blue);margin-bottom:.45rem;
+}
+.f-in,.f-sel,.f-ta{
+  width:100%;
+  background:rgba(0,0,0,0.4);
+  border:1px solid rgba(0,212,255,0.18);
+  border-radius:8px;padding:.8rem 1.1rem;
+  color:var(--c-white);font-family:var(--font-body);font-size:.9rem;
+  outline:none;transition:border-color .2s,box-shadow .2s;
+  -webkit-appearance:none;
+}
+.f-in:focus,.f-sel:focus,.f-ta:focus{
+  border-color:var(--c-blue);
+  box-shadow:0 0 20px rgba(0,212,255,0.18);
+}
+.f-sel option{background:#061020;color:var(--c-white)}
+.f-ta{resize:vertical;min-height:90px}
+.f-sub{
+  width:100%;margin-top:.8rem;
+  padding:1.1rem;
+  background:linear-gradient(135deg,var(--c-blue),var(--c-purple));
+  border:none;border-radius:8px;
+  color:#fff;font-family:var(--font-display);font-size:.8rem;font-weight:800;letter-spacing:.14em;
+  cursor:pointer;
+  box-shadow:0 0 30px rgba(0,212,255,0.35);
+  transition:transform .2s,box-shadow .2s;
+  position:relative;z-index:1;
+}
+.f-sub:hover{transform:translateY(-3px);box-shadow:0 0 50px rgba(0,212,255,0.55)}
+.f-note{margin-top:1rem;font-size:.73rem;color:var(--c-muted);position:relative;z-index:1}
+
+/* ═══ FOOTER ═══ */
+footer{
+  position:relative;z-index:10;
+  background:linear-gradient(180deg,rgba(0,5,20,1),#020510);
+  border-top:1px solid rgba(0,212,255,0.08);
+  padding:4rem 1.5rem 2.5rem;
+  text-align:center;
+  overflow:hidden;
+}
+footer::before{
+  content:'';position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse 80% 60% at 50% 50%, rgba(0,40,80,0.3),transparent 70%);
+  pointer-events:none;
+}
+.f-logo-big{
+  font-family:var(--font-display);font-weight:900;
+  font-size:clamp(2.5rem,8vw,5rem);letter-spacing:.25em;
+  background:linear-gradient(135deg,var(--c-blue),var(--c-accent),var(--c-purple));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  filter:drop-shadow(0 0 30px rgba(0,212,255,0.4));
+  position:relative;z-index:1;
+  line-height:1;
+}
+.f-by{
+  font-family:var(--font-display);font-size:.7rem;letter-spacing:.3em;
+  color:var(--c-muted);margin:.6rem 0;position:relative;z-index:1;
+}
+.f-sub-logo{
+  font-family:var(--font-display);font-size:1.4rem;font-weight:700;letter-spacing:.22em;
+  color:var(--c-blue);text-shadow:0 0 20px rgba(0,212,255,0.5);
+  position:relative;z-index:1;
+}
+.f-tagline{
+  margin:1.5rem 0;font-size:.78rem;letter-spacing:.15em;text-transform:uppercase;
+  color:rgba(232,244,255,0.35);position:relative;z-index:1;
+}
+.f-copy{font-size:.72rem;color:rgba(232,244,255,0.2);position:relative;z-index:1}
+
+/* ═══ TOAST ═══ */
+#toast{
+  position:fixed;bottom:2rem;right:2rem;
+  background:linear-gradient(135deg,var(--c-blue),var(--c-purple));
+  color:#fff;padding:1rem 1.6rem;border-radius:10px;
+  font-size:.85rem;font-weight:600;
+  z-index:9999;
+  transform:translateY(120px);opacity:0;
+  transition:all .5s cubic-bezier(.34,1.56,.64,1);
+  box-shadow:0 0 30px rgba(0,212,255,0.4);
+  pointer-events:none;
+}
+#toast.show{transform:translateY(0);opacity:1}
+
+/* ═══ ANIMATIONS ═══ */
+@keyframes fadeDown{from{opacity:0;transform:translateY(-20px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:translateY(0)}}
+
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .6s ease,transform .6s ease}
+.reveal.in{opacity:1;transform:translateY(0)}
+
+/* ═══ RESPONSIVE ═══ */
+@media(max-width:680px){
+  #nav{padding:.9rem 1.2rem}
+  .nav-links{display:none}
+  .hero-stats{gap:1.8rem}
+  .glass-card{padding:1.8rem 1.2rem}
+  .f-logo-big{letter-spacing:.1em}
+}
+@media(prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+
+<!-- SKY / CLOUD / LIGHTNING CANVAS -->
+<canvas id="sky"></canvas>
+
+<!-- NAV -->
+<nav id="nav">
+  <div class="nav-logo">NEXUSDEV</div>
+  <ul class="nav-links">
+    <li><a href="#masalah">Masalah</a></li>
+    <li><a href="#steps">Cara Pesan</a></li>
+    <li><a href="#features">Keunggulan</a></li>
+    <li><a href="#testi">Klien</a></li>
+  </ul>
+  <a href="#order" class="nav-btn">PESAN SEKARANG</a>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <p class="hero-eyebrow">AI-Powered Web Development Studio</p>
+
+  <!-- Holographic logo ring -->
+  <div class="holo-ring">
+    <!-- Outer ring -->
+    <svg viewBox="0 0 180 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="90" cy="90" r="85" stroke="url(#rg1)" stroke-width="1" stroke-dasharray="8 4" opacity="0.7"/>
+      <defs>
+        <linearGradient id="rg1" x1="0" y1="0" x2="180" y2="180" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#00D4FF"/>
+          <stop offset="100%" stop-color="#5B4DFF"/>
+        </linearGradient>
+      </defs>
+    </svg>
+    <!-- Inner ring -->
+    <svg class="rev" viewBox="0 0 180 180" fill="none" xmlns="http://www.w3.org/2000/svg" style="position:absolute;inset:15px">
+      <circle cx="75" cy="75" r="70" stroke="url(#rg2)" stroke-width="1" stroke-dasharray="4 8" opacity="0.5"/>
+      <defs>
+        <linearGradient id="rg2" x1="0" y1="0" x2="150" y2="150" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#7DF9FF"/>
+          <stop offset="100%" stop-color="#5B4DFF"/>
+        </linearGradient>
+      </defs>
+    </svg>
+    <div class="logo-core">ND</div>
+  </div>
+
+  <h1 class="hero-title">
+    <span class="grad">NEXUSDEV</span>
+  </h1>
+  <p class="hero-sub">
+    Membangun Website Profesional dengan Kekuatan AI Masa Depan.<br/>
+    Dari ide ke realita — dalam hitungan hari, bukan bulan.
+  </p>
+  <div class="hero-ctas">
+    <a href="#order" class="btn-neon">⚡ MULAI SEKARANG</a>
+    <a href="#steps" class="btn-outline">Lihat Cara Kerja →</a>
+  </div>
+  <div class="hero-stats">
+    <div class="stat"><span class="stat-n">200+</span><span class="stat-l">Website Diluncurkan</span></div>
+    <div class="stat"><span class="stat-n">98%</span><span class="stat-l">Kepuasan Klien</span></div>
+    <div class="stat"><span class="stat-n">3–7</span><span class="stat-l">Hari Pengerjaan</span></div>
+    <div class="stat"><span class="stat-n">24/7</span><span class="stat-l">Support Tim</span></div>
+  </div>
+
+  <div class="scroll-hint">
+    <span>SCROLL</span>
+    <div class="scroll-arrow"></div>
+  </div>
+</section>
+
+<!-- MASALAH -->
+<section id="masalah" class="section">
+  <div class="inner">
+    <p class="s-eye reveal">Kenapa Anda Perlu Bertindak Sekarang</p>
+    <h2 class="s-title reveal">Setiap Hari Tanpa Website<br/>adalah Peluang yang Hilang</h2>
+    <div class="divider reveal"></div>
+    <div class="m-grid">
+      <div class="m-card reveal">
+        <span class="m-icon">😩</span>
+        <h3>Coding Terasa Rumit</h3>
+        <p>Ratusan tutorial, berjam-jam belajar, dan akhirnya tidak ada yang selesai. Waktu Anda terlalu berharga untuk dihabiskan di sini.</p>
+      </div>
+      <div class="m-card reveal">
+        <span class="m-icon">🎨</span>
+        <h3>Desain Selalu Amatir</h3>
+        <p>Ingin website yang terlihat profesional tapi tidak punya latar belakang desain? Hasilnya selalu tidak sesuai ekspektasi.</p>
+      </div>
+      <div class="m-card reveal">
+        <span class="m-icon">💸</span>
+        <h3>Agensi Terlalu Mahal</h3>
+        <p>Agensi besar membebankan biaya puluhan juta. Untuk bisnis yang sedang berkembang, angka itu tidak masuk akal.</p>
+      </div>
+      <div class="m-card reveal">
+        <span class="m-icon">⏳</span>
+        <h3>Kompetitor Bergerak Cepat</h3>
+        <p>Bisnis lain sudah lebih dulu hadir online dan merebut pelanggan Anda. Setiap hari penundaan adalah keunggulan yang diberikan ke kompetitor.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STEPS -->
+<section id="steps" class="section">
+  <div class="inner">
+    <p class="s-eye reveal">Proses Pemesanan</p>
+    <h2 class="s-title reveal">4 Langkah ke Website Impian Anda</h2>
+    <div class="divider reveal"></div>
+    <div class="steps-wrap">
+      <div class="step reveal">
+        <div class="step-n">01</div>
+        <h3>ISI FORMULIR</h3>
+        <p>Ceritakan kebutuhan Anda: nama bisnis, jenis website, fitur yang diinginkan, dan kontak WhatsApp aktif.</p>
+        <span class="step-tag">⏱ 5 MENIT</span>
+      </div>
+      <div class="step reveal">
+        <div class="step-n">02</div>
+        <h3>KONSULTASI</h3>
+        <p>Tim NexusDev menghubungi Anda via WhatsApp untuk konsultasi mendalam. Kami memahami visi bisnis Anda.</p>
+        <span class="step-tag">📱 WHATSAPP</span>
+      </div>
+      <div class="step reveal">
+        <div class="step-n">03</div>
+        <h3>PEMBAYARAN</h3>
+        <p>Transaksi aman dan fleksibel. Transfer bank, QRIS, atau e-wallet — pilih yang paling nyaman.</p>
+        <span class="step-tag">🔒 AMAN</span>
+      </div>
+      <div class="step reveal">
+        <div class="step-n">04</div>
+        <h3>AI DEVELOPMENT</h3>
+        <p>Teknologi AI NexusDev mempercepat pengerjaan tanpa mengorbankan presisi dan kualitas profesional.</p>
+        <span class="step-tag">🤖 AI-POWERED</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section id="features" class="section">
+  <div class="inner">
+    <p class="s-eye reveal">Mengapa NexusDev</p>
+    <h2 class="s-title reveal">Teknologi Masa Depan,<br/>Hasil yang Bisa Anda Ukur</h2>
+    <div class="divider reveal"></div>
+    <div class="feat-split">
+      <ul class="feat-list">
+        <li class="feat-item reveal">
+          <div class="feat-dot"></div>
+          <div>
+            <h4>AI-ACCELERATED BUILD</h4>
+            <p>Proses dipercepat dengan kecerdasan buatan — lebih cepat, lebih presisi, tanpa biaya membengkak.</p>
+          </div>
+        </li>
+        <li class="feat-item reveal">
+          <div class="feat-dot"></div>
+          <div>
+            <h4>DESAIN PREMIUM CUSTOM</h4>
+            <p>Tampilan modern yang mencerminkan identitas bisnis Anda — bukan template generik yang dipakai ribuan orang.</p>
+          </div>
+        </li>
+        <li class="feat-item reveal">
+          <div class="feat-dot"></div>
+          <div>
+            <h4>MOBILE-FIRST RESPONSIVE</h4>
+            <p>Tampil sempurna di semua perangkat. 70% traffic datang dari smartphone — kami pastikan mereka terkonversi.</p>
+          </div>
+        </li>
+        <li class="feat-item reveal">
+          <div class="feat-dot"></div>
+          <div>
+            <h4>REVISI TANPA BATAS</h4>
+            <p>Tidak ada biaya tambahan untuk revisi hingga Anda benar-benar puas dengan setiap detail.</p>
+          </div>
+        </li>
+        <li class="feat-item reveal">
+          <div class="feat-dot"></div>
+          <div>
+            <h4>AFTERCARE SUPPORT</h4>
+            <p>Tim kami tidak menghilang setelah serah terima. Support pasca-launch untuk ketenangan pikiran Anda.</p>
+          </div>
+        </li>
+      </ul>
+
+      <!-- Dashboard mockup -->
+      <div class="dash reveal">
+        <div class="dash-bar">
+          <div class="dash-dot db-r"></div>
+          <div class="dash-dot db-y"></div>
+          <div class="dash-dot db-g"></div>
+          <div class="dash-title-bar"></div>
+        </div>
+        <div class="dash-grid">
+          <div class="d-stat"><div class="dn">↑340%</div><div class="dl">Traffic</div></div>
+          <div class="d-stat"><div class="dn">↑89%</div><div class="dl">Konversi</div></div>
+          <div class="d-stat"><div class="dn">2.4×</div><div class="dl">Revenue</div></div>
+        </div>
+        <div class="d-line a w90"></div>
+        <div class="d-line w80"></div>
+        <div class="d-line w55"></div>
+        <div class="d-line a w70"></div>
+        <div class="d-line w90"></div>
+        <div class="d-chart">
+          <div class="d-bar" style="height:30%"></div>
+          <div class="d-bar" style="height:50%"></div>
+          <div class="d-bar" style="height:40%"></div>
+          <div class="d-bar" style="height:70%"></div>
+          <div class="d-bar" style="height:60%"></div>
+          <div class="d-bar" style="height:85%"></div>
+          <div class="d-bar" style="height:75%"></div>
+          <div class="d-bar" style="height:95%"></div>
+          <div class="d-bar" style="height:80%"></div>
+          <div class="d-bar" style="height:100%"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testi" class="section">
+  <div class="inner">
+    <p class="s-eye reveal">Kata Klien Kami</p>
+    <h2 class="s-title reveal">Bisnis Nyata. Hasil Nyata.</h2>
+    <div class="divider reveal"></div>
+    <div class="t-grid">
+      <div class="t-card reveal">
+        <div class="t-stars">★★★★★</div>
+        <p class="t-q">"Saya tidak percaya website toko online saya bisa sebagus ini. Order masuk dari hari pertama launching. NexusDev benar-benar mengubah bisnis saya."</p>
+        <div class="t-auth">
+          <div class="t-av">RH</div>
+          <div><div class="t-name">Rizky Handoko</div><div class="t-role">Owner, Toko Batik Nusantara</div></div>
+        </div>
+      </div>
+      <div class="t-card reveal">
+        <div class="t-stars">★★★★★</div>
+        <p class="t-q">"Prosesnya cepat dan timnya sangat responsif. Website klinik saya selesai dalam 5 hari dan tampilannya jauh melebihi ekspektasi."</p>
+        <div class="t-auth">
+          <div class="t-av">DS</div>
+          <div><div class="t-name">dr. Dina Saraswati</div><div class="t-role">Klinik Sehat Mandiri</div></div>
+        </div>
+      </div>
+      <div class="t-card reveal">
+        <div class="t-stars">★★★★★</div>
+        <p class="t-q">"Sudah merekomendasikan ke 7 teman saya. Harga terjangkau tapi kualitasnya setara agensi mahal. Luar biasa!"</p>
+        <div class="t-auth">
+          <div class="t-av">AF</div>
+          <div><div class="t-name">Andi Firmansyah</div><div class="t-role">Founder, AF Consulting</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ORDER -->
+<section id="order" class="section">
+  <div class="order-inner">
+    <p class="s-eye reveal">Mulai Sekarang</p>
+    <h2 class="s-title reveal">Bangun Website Impian Anda</h2>
+    <div class="divider reveal" style="margin:1rem auto"></div>
+    <p class="s-sub reveal" style="margin:1rem auto 0">Isi formulir di bawah. Tim kami menghubungi Anda via WhatsApp dalam 1×24 jam.</p>
+
+    <div class="glass-card reveal">
+      <div class="f-row">
+        <label class="f-label">NAMA LENGKAP</label>
+        <input class="f-in" type="text" id="f-nama" placeholder="Nama Anda"/>
+      </div>
+      <div class="f-row">
+        <label class="f-label">NAMA USAHA / BISNIS</label>
+        <input class="f-in" type="text" id="f-usaha" placeholder="Nama bisnis Anda"/>
+      </div>
+      <div class="f-row">
+        <label class="f-label">JENIS WEBSITE</label>
+        <select class="f-sel" id="f-jenis">
+          <option value="" disabled selected>Pilih jenis website...</option>
+          <option>Landing Page / Company Profile</option>
+          <option>Toko Online / E-Commerce</option>
+          <option>Website Portofolio</option>
+          <option>Website Klinik / Layanan Kesehatan</option>
+          <option>Blog / Media Online</option>
+          <option>Sistem Manajemen / Dashboard</option>
+          <option>Lainnya</option>
+        </select>
+      </div>
+      <div class="f-row">
+        <label class="f-label">NOMOR WHATSAPP AKTIF</label>
+        <input class="f-in" type="tel" id="f-wa" placeholder="08xxxxxxxxxx"/>
+      </div>
+      <div class="f-row">
+        <label class="f-label">FITUR YANG DIBUTUHKAN</label>
+        <textarea class="f-ta" id="f-fitur" placeholder="Ceritakan kebutuhan atau fitur website Anda..."></textarea>
+      </div>
+      <button class="f-sub" onclick="kirimWA()">📲 KIRIM KE WHATSAPP ADMIN</button>
+      <p class="f-note">🔒 Data Anda aman dan tidak akan dibagikan kepada pihak ketiga.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="f-logo-big">WEBSITE.KU</div>
+  <div class="f-by">by</div>
+  <div class="f-sub-logo">NEXUSDEV</div>
+  <p class="f-tagline">Future Technology. Real Business Growth.</p>
+  <p class="f-copy">© 2025 NexusDev · Semua Hak Dilindungi</p>
+</footer>
+
+<div id="toast">✅ Mengalihkan ke WhatsApp admin…</div>
+
+<script>
+/* ═══════════════════════════════════════
+   SKY — CLOUDS + PARTICLES + LIGHTNING
+═══════════════════════════════════════ */
+(function(){
+  const C = document.getElementById('sky');
+  const ctx = C.getContext('2d');
+  let W, H;
+
+  function resize(){
+    W = C.width = window.innerWidth;
+    H = C.height = window.innerHeight;
+  }
+  resize();
+  window.addEventListener('resize', resize);
+
+  /* ── CLOUDS ── */
+  class Cloud {
+    constructor(isBlue){
+      this.isBlue = isBlue;
+      this.reset(true);
+    }
+    reset(init){
+      this.x = init ? Math.random()*W : -600;
+      this.y = Math.random()*H*0.65 + H*0.05;
+      this.w = 350 + Math.random()*400;
+      this.h = 80 + Math.random()*120;
+      this.speed = 0.08 + Math.random()*0.12;
+      this.alpha = this.isBlue
+        ? 0.06 + Math.random()*0.09
+        : 0.04 + Math.random()*0.07;
+      this.blur = 40 + Math.random()*60;
+    }
+    draw(){
+      ctx.save();
+      ctx.filter = `blur(${this.blur}px)`;
+      const g = ctx.createRadialGradient(
+        this.x+this.w/2, this.y+this.h/2, 0,
+        this.x+this.w/2, this.y+this.h/2, this.w*0.6
+      );
+      if(this.isBlue){
+        g.addColorStop(0, `rgba(0,140,255,${this.alpha})`);
+        g.addColorStop(0.5, `rgba(0,80,180,${this.alpha*0.6})`);
+        g.addColorStop(1, 'transparent');
+      } else {
+        g.addColorStop(0, `rgba(10,15,40,${this.alpha+0.05})`);
+        g.addColorStop(0.5, `rgba(5,8,25,${this.alpha*0.5})`);
+        g.addColorStop(1, 'transparent');
+      }
+      ctx.fillStyle = g;
+      ctx.beginPath();
+      ctx.ellipse(this.x+this.w/2, this.y+this.h/2, this.w*0.6, this.h*0.5, 0, 0, Math.PI*2);
+      ctx.fill();
+      ctx.restore();
+    }
+    update(){
+      this.x += this.speed;
+      if(this.x > W+400) this.reset(false);
+    }
+  }
+
+  const clouds = [];
+  for(let i=0;i<6;i++) clouds.push(new Cloud(false));
+  for(let i=0;i<5;i++) clouds.push(new Cloud(true));
+
+  /* ── PARTICLES ── */
+  class Particle {
+    constructor(){this.reset(true)}
+    reset(init){
+      this.x = Math.random()*W;
+      this.y = init ? Math.random()*H : H+10;
+      this.vy = -(0.2+Math.random()*0.5);
+      this.vx = (Math.random()-0.5)*0.3;
+      this.r = 0.5 + Math.random()*1.5;
+      this.alpha = 0.3 + Math.random()*0.5;
+      this.color = Math.random()>0.4 ? '0,212,255' : '125,249,255';
+      this.life = 0;
+      this.maxLife = 200 + Math.random()*300;
+    }
+    draw(){
+      const a = this.alpha * Math.sin(Math.PI * this.life / this.maxLife);
+      ctx.beginPath();
+      ctx.arc(this.x, this.y, this.r, 0, Math.PI*2);
+      ctx.fillStyle = `rgba(${this.color},${a})`;
+      ctx.fill();
+      // glow
+      ctx.beginPath();
+      ctx.arc(this.x, this.y, this.r*3, 0, Math.PI*2);
+      ctx.fillStyle = `rgba(${this.color},${a*0.08})`;
+      ctx.fill();
+    }
+    update(){
+      this.x += this.vx; this.y += this.vy;
+      this.life++;
+      if(this.life >= this.maxLife || this.y < -10) this.reset(false);
+    }
+  }
+
+  const particles = Array.from({length:80}, ()=>new Particle());
+
+  /* ── LIGHTNING ── */
+  let lightnings = [];
+  let nextFlash = 120 + Math.random()*200;
+  let flashFrame = 0;
+
+  function createLightning(){
+    const x1 = W*0.1 + Math.random()*W*0.8;
+    const y1 = H*0.05 + Math.random()*H*0.25;
+    const pts = [{x:x1, y:y1}];
+    let cx = x1, cy = y1;
+    while(cy < H*0.55){
+      cx += (Math.random()-0.5)*100;
+      cy += 30 + Math.random()*50;
+      pts.push({x:cx, y:cy});
+    }
+    return pts;
+  }
+
+  function drawLightning(pts, alpha){
+    ctx.save();
+    // outer glow
+    ctx.strokeStyle = `rgba(0,212,255,${alpha*0.15})`;
+    ctx.lineWidth = 8;
+    ctx.shadowColor = '#00D4FF';
+    ctx.shadowBlur = 30;
+    ctx.beginPath();
+    pts.forEach((p,i)=>i===0?ctx.moveTo(p.x,p.y):ctx.lineTo(p.x,p.y));
+    ctx.stroke();
+    // core
+    ctx.strokeStyle = `rgba(125,249,255,${alpha})`;
+    ctx.lineWidth = 1.5;
+    ctx.shadowBlur = 10;
+    ctx.beginPath();
+    pts.forEach((p,i)=>i===0?ctx.moveTo(p.x,p.y):ctx.lineTo(p.x,p.y));
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  /* ── BACKGROUND GRADIENT ── */
+  function drawBg(){
+    const g = ctx.createLinearGradient(0,0,0,H);
+    g.addColorStop(0, '#050816');
+    g.addColorStop(0.4, '#080e28');
+    g.addColorStop(0.7, '#060f22');
+    g.addColorStop(1, '#030810');
+    ctx.fillStyle = g;
+    ctx.fillRect(0,0,W,H);
+  }
+
+  /* ── RENDER LOOP ── */
+  let frame = 0;
+  function render(){
+    ctx.clearRect(0,0,W,H);
+    drawBg();
+
+    // deep fog at bottom
+    const fog = ctx.createLinearGradient(0,H*0.6,0,H);
+    fog.addColorStop(0,'transparent');
+    fog.addColorStop(1,'rgba(0,5,20,0.8)');
+    ctx.fillStyle = fog;
+    ctx.fillRect(0,H*0.6,W,H);
+
+    clouds.forEach(c=>{c.update();c.draw()});
+    particles.forEach(p=>{p.update();p.draw()});
+
+    // lightning logic
+    frame++;
+    flashFrame--;
+    if(flashFrame<=0 && frame >= nextFlash){
+      lightnings = [createLightning()];
+      if(Math.random()>0.5) lightnings.push(createLightning());
+      flashFrame = 18;
+      nextFlash = frame + 150 + Math.random()*250;
+    }
+    if(flashFrame>0){
+      const alpha = Math.max(0, flashFrame/18);
+      lightnings.forEach(l=>drawLightning(l,alpha));
+      // screen flash
+      if(flashFrame>14){
+        ctx.fillStyle=`rgba(0,100,200,${(flashFrame-14)/4*0.04})`;
+        ctx.fillRect(0,0,W,H);
+      }
+    }
+
+    requestAnimationFrame(render);
+  }
+  render();
+})();
+
+/* ═══════════════════════════════════════
+   SCROLL REVEAL
+═══════════════════════════════════════ */
+const obs = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting) e.target.classList.add('in');
+  });
+},{threshold:0.1});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+
+/* ═══════════════════════════════════════
+   WHATSAPP FORM
+═══════════════════════════════════════ */
+function kirimWA(){
+  const nama = document.getElementById('f-nama').value.trim();
+  const usaha = document.getElementById('f-usaha').value.trim();
+  const jenis = document.getElementById('f-jenis').value;
+  const wa = document.getElementById('f-wa').value.trim();
+  const fitur = document.getElementById('f-fitur').value.trim();
+
+  if(!nama||!wa||!jenis){
+    alert('Mohon lengkapi minimal: Nama, Jenis Website, dan Nomor WhatsApp.');
+    return;
+  }
+
+  const msg = `*PERMINTAAN WEBSITE NEXUSDEV*\n\n*Nama:* ${nama}\n*Usaha:* ${usaha||'-'}\n*Jenis Website:* ${jenis}\n*WhatsApp:* ${wa}\n*Fitur:* ${fitur||'-'}`;
+  const waNum = '6281234567890'; // GANTI NOMOR ADMIN DI SINI
+  const url = `https://wa.me/${waNum}?text=${encodeURIComponent(msg)}`;
+
+  const toast = document.getElementById('toast');
+  toast.classList.add('show');
+  setTimeout(()=>{toast.classList.remove('show'); window.open(url,'_blank')}, 1200);
+}
+</script>
+</body>
+</html>
+
+seputar jasa pembuatan website kami. Apa yang ingin Anda tanyakan? 🚀
+      </div>
+      <div class="typing-dots" id="typingDots">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+    <div class="chat-input-row">
+      <input type="text" class="chat-input" id="chatInput" placeholder="Tanya apa saja tentang website..." />
+      <button class="chat-send" id="chatSend">KIRIM</button>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section id="cta">
+  <div class="cta-box reveal">
+    <h2>SIAP PUNYA WEBSITE<br>KELAS DUNIA?</h2>
+    <p>Hubungi kami sekarang dan dapatkan konsultasi GRATIS. Wujudkan website impian bisnis Anda bersama NEXUS DEV.</p>
+    <a href="https://wa.me/6289612990744?text=Halo%20NEXUS%20DEV%2C%20saya%20ingin%20konsultasi%20pembuatan%20website" class="wa-big" target="_blank">
+      <svg width="26" height="26" viewBox="0 0 32 32" fill="none">
+        <circle cx="16" cy="16" r="16" fill="rgba(255,255,255,0.2)"/>
+        <path d="M23.5 8.5C21.6 6.6 19.1 5.5 16.4 5.5C10.8 5.5 6.3 10 6.3 15.6C6.3 17.5 6.8 19.3 7.7 20.9L6.2 26.5L11.9 25C13.4 25.8 15.1 26.2 16.9 26.2C22.5 26.2 27 21.7 27 16.1C27 13.4 25.9 10.8 23.5 8.5ZM16.4 24.3C14.8 24.3 13.2 23.9 11.8 23.1L11.4 22.9L8.4 23.7L9.2 20.8L8.9 20.4C8 18.9 7.6 17.3 7.6 15.6C7.6 10.7 11.6 6.8 16.4 6.8C18.8 6.8 21 7.7 22.7 9.4C24.4 11.1 25.2 13.3 25.2 15.7C25.2 20.6 21.3 24.3 16.4 24.3ZM21.3 18C21 17.8 19.6 17.2 19.3 17.1C19 17 18.8 16.9 18.6 17.2C18.4 17.5 17.9 18.1 17.7 18.3C17.5 18.5 17.4 18.6 17.1 18.4C14.9 17.3 13.5 16.5 12.1 14.1C11.8 13.7 12.3 13.7 12.7 12.9C12.8 12.7 12.8 12.5 12.7 12.3C12.6 12.1 12.1 10.8 11.8 10.1C11.5 9.4 11.2 9.5 11 9.5H10.4C10.2 9.5 9.8 9.6 9.5 9.9C9.2 10.2 8.5 10.8 8.5 12.1C8.5 13.4 9.5 14.7 9.7 14.9C9.9 15.1 12 18.4 15.2 19.5C17.3 20.2 18.1 20.3 19.2 20.1C19.9 20 21.3 19.5 21.6 18.9C21.9 18.3 21.9 17.8 21.8 17.7L21.3 18Z" fill="white"/>
+      </svg>
+      HUBUNGI VIA WHATSAPP
+    </a>
+  </div>
+</section>
+
+<footer>
+  <p>© 2024 NEXUS DEV — Jasa Website Profesional &nbsp;|&nbsp; +62 896-1299-0744 &nbsp;|&nbsp; MADE WITH ⚡ IN INDONESIA</p>
+</footer>
+
+<script>
+// ===== SKY CANVAS =====
+(function(){
+  const canvas = document.getElementById('skyCanvas');
+  const ctx = canvas.getContext('2d');
+  let W, H;
+
+  function resize(){ W = canvas.width = window.innerWidth; H = canvas.height = window.innerHeight; }
+  resize();
+  window.addEventListener('resize', resize);
+
+  // Stars
+  const stars = Array.from({length:180}, () => ({
+    x: Math.random(), y: Math.random(),
+    r: Math.random()*1.5+0.3,
+    a: Math.random(),
+    speed: Math.random()*0.008+0.002
+  }));
+
+  function drawSky(){
+    ctx.clearRect(0,0,W,H);
+    // Sky gradient
+    const g = ctx.createLinearGradient(0,0,0,H);
+    g.addColorStop(0, '#03070f');
+    g.addColorStop(0.3, '#070d1e');
+    g.addColorStop(0.6, '#0a1428');
+    g.addColorStop(0.85, '#0d1e38');
+    g.addColorStop(1, '#0f2244');
+    ctx.fillStyle = g;
+    ctx.fillRect(0,0,W,H);
+
+    // Stars
+    stars.forEach(s => {
+      s.a += s.speed;
+      const alpha = 0.3 + 0.5*Math.abs(Math.sin(s.a));
+      ctx.beginPath();
+      ctx.arc(s.x*W, s.y*H*0.7, s.r, 0, Math.PI*2);
+      ctx.fillStyle = `rgba(180,220,255,${alpha})`;
+      ctx.fill();
+    });
+
+    // Aurora-like glow bands
+    const t = Date.now()*0.0003;
+    for(let i=0;i<3;i++){
+      const gy = ctx.createLinearGradient(0, H*0.15, 0, H*0.45);
+      gy.addColorStop(0, 'transparent');
+      gy.addColorStop(0.5, `rgba(${i===0?'0,100,200':i===1?'50,0,150':'0,180,255'},${0.03+0.02*Math.sin(t+i)})`);
+      gy.addColorStop(1, 'transparent');
+      ctx.fillStyle = gy;
+      ctx.fillRect(0,0,W,H);
+    }
+
+    requestAnimationFrame(drawSky);
+  }
+  drawSky();
+})();
+
+// ===== PARTICLE FIELD =====
+(function(){
+  const canvas = document.getElementById('particles');
+  const ctx = canvas.getContext('2d');
+  let W, H;
+  function resize(){ W = canvas.width = window.innerWidth; H = canvas.height = window.innerHeight; }
+  resize();
+  window.addEventListener('resize', resize);
+
+  const particles = Array.from({length:60}, () => ({
+    x: Math.random()*1, y: Math.random()*1,
+    vx: (Math.random()-0.5)*0.0003, vy: -Math.random()*0.0005-0.0001,
+    r: Math.random()*2+0.5,
+    a: Math.random(),
+    color: Math.random()>0.5?'0,212,255':'123,47,255'
+  }));
+
+  function draw(){
+    ctx.clearRect(0,0,W,H);
+    particles.forEach(p => {
+      p.x += p.vx; p.y += p.vy;
+      if(p.y < -0.02) p.y = 1;
+      if(p.x < 0) p.x = 1;
+      if(p.x > 1) p.x = 0;
+      p.a = 0.3 + 0.5*Math.abs(Math.sin(Date.now()*0.001+p.r));
+      ctx.beginPath();
+      ctx.arc(p.x*W, p.y*H, p.r, 0, Math.PI*2);
+      ctx.fillStyle = `rgba(${p.color},${p.a*0.4})`;
+      ctx.fill();
+    });
+
+    // Connections
+    for(let i=0;i<particles.length;i++){
+      for(let j=i+1;j<particles.length;j++){
+        const dx=(particles[i].x-particles[j].x)*W, dy=(particles[i].y-particles[j].y)*H;
+        const dist=Math.sqrt(dx*dx+dy*dy);
+        if(dist<120){
+          ctx.beginPath();
+          ctx.strokeStyle=`rgba(0,212,255,${0.08*(1-dist/120)})`;
+          ctx.lineWidth=0.5;
+          ctx.moveTo(particles[i].x*W, particles[i].y*H);
+          ctx.lineTo(particles[j].x*W, particles[j].y*H);
+          ctx.stroke();
+        }
+      }
+    }
+    requestAnimationFrame(draw);
+  }
+  draw();
+})();
+
+// ===== TYPING CODE SCREEN =====
+(function(){
+  const lines = [
+    {ln:'01', parts:[{c:'kw',t:'const '},{c:'va',t:'website'},{c:'op',t:' = '},{c:'fn',t:'createNexus'},{c:'op',t:'({'}]},
+    {ln:'02', parts:[{c:'',t:'  '},{c:'kw',t:'client'},{c:'op',t:': '},{c:'str',t:'"Bisnis Anda"'},{c:'op',t:','}]},
+    {ln:'03', parts:[{c:'',t:'  '},{c:'kw',t:'design'},{c:'op',t:': '},{c:'str',t:'"Futuristic Pro"'},{c:'op',t:','}]},
+    {ln:'04', parts:[{c:'',t:'  '},{c:'kw',t:'features'},{c:'op',t:': ['},{c:'str',t:'"AI"'},{c:'op',t:', '},{c:'str',t:'"SEO"'},{c:'op',t:', '},{c:'str',t:'"Fast"'},{c:'op',t:'],'}]},
+    {ln:'05', parts:[{c:'',t:'  '},{c:'kw',t:'wa'},{c:'op',t:': '},{c:'pl',t:'"+62 896-1299-0744"'},{c:'op',t:','}]},
+    {ln:'06', parts:[{c:'op',t:'});'}]},
+    {ln:'07', parts:[]},
+    {ln:'08', parts:[{c:'co',t:'// ✅ Website siap launch ke produksi'}]},
+    {ln:'09', parts:[{c:'fn',t:'deploy'},{c:'op',t:'('},{c:'va',t:'website'},{c:'op',t:').'}]},
+    {ln:'10', parts:[{c:'',t:'  '},{c:'fn',t:'then'},{c:'op',t:'(() => '},{c:'fn',t:'console'},{c:'op',t:'.'},{c:'fn',t:'log'},{c:'op',t:'('},{c:'str',t:'"🚀 LIVE!"'},{c:'op',t:'))'}]},
+    {ln:'11', parts:[{c:'co',t:'// Powered by NEXUS DEV'}]},
+  ];
+
+  const screen = document.getElementById('codeScreen');
+  let lineIdx = 0;
+
+  function renderLine(line) {
+    const div = document.createElement('div');
+    div.className = 'code-line';
+    const lnEl = document.createElement('span');
+    lnEl.className = 'ln'; lnEl.textContent = line.ln;
+    div.appendChild(lnEl);
+    line.parts.forEach(p => {
+      const sp = document.createElement('span');
+      if(p.c) sp.className = p.c;
+      sp.textContent = p.t;
+      div.appendChild(sp);
+    });
+    return div;
+  }
+
+  function addLine(){
+    if(lineIdx < lines.length){
+      const div = renderLine(lines[lineIdx++]);
+      // Remove old cursor
+      const old = screen.querySelector('.cursor-blink');
+      if(old) old.remove();
+      screen.appendChild(div);
+      // Add cursor to last line
+      const cur = document.createElement('span');
+      cur.className = 'cursor-blink';
+      div.appendChild(cur);
+      setTimeout(addLine, 420 + Math.random()*300);
+    } else {
+      // Restart
+      setTimeout(() => { screen.innerHTML=''; lineIdx=0; addLine(); }, 3000);
+    }
+  }
+  setTimeout(addLine, 800);
+})();
+
+// ===== FILM CANVAS CODER ANIMATION =====
+(function(){
+  const canvas = document.getElementById('filmCanvas');
+  const ctx = canvas.getContext('2d');
+  let W, H;
+
+  function resize(){
+    const parent = canvas.parentElement;
+    W = canvas.width = parent.offsetWidth;
+    H = canvas.height = parent.offsetHeight;
+  }
+  resize();
+  window.addEventListener('resize', resize);
+
+  const codeLines = [
+    '> Initializing NEXUS DEV engine...',
+    '> Loading design modules... OK',
+    '> const nexus = new WebsiteStudio();',
+    '> nexus.setClient("Anda");',
+    '> nexus.design({ theme: "FUTURE" });',
+    '> Compiling animations... ████████ 100%',
+    '> Building components... done ✓',
+    '> nexus.deploy({ wa: "+62896-1299-0744" });',
+    '> SSL certificate installed ✓',
+    '> SEO optimization active ✓',
+    '> AI Assistant connected ✓',
+    '> Website LIVE! 🚀',
+    '',
+    '> Client satisfaction: 98% ✓',
+    '> NEXUS DEV — we build the future.',
+  ];
+
+  let displayedLines = [];
+  let currentLine = 0;
+  let charIdx = 0;
+  let frame = 0;
+
+  // Floating chars
+  const floatChars = Array.from({length:20}, () => ({
+    x: Math.random(), y: Math.random(),
+    char: ['<','/','>','{','}','()','[]','=','=>','fn','{}'][Math.floor(Math.random()*11)],
+    vy: -Math.random()*0.0008 - 0.0003,
+    a: Math.random(),
+    size: Math.random()*10+8,
+    color: Math.random()>0.5?'0,212,255':'123,47,255'
+  }));
+
+  function draw(){
+    frame++;
+    ctx.clearRect(0,0,W,H);
+
+    // Background
+    const bg = ctx.createLinearGradient(0,0,0,H);
+    bg.addColorStop(0,'#020810');
+    bg.addColorStop(1,'#040c20');
+    ctx.fillStyle = bg;
+    ctx.fillRect(0,0,W,H);
+
+    // Grid
+    ctx.strokeStyle = 'rgba(0,212,255,0.04)';
+    ctx.lineWidth = 1;
+    for(let x=0;x<W;x+=40){ ctx.beginPath(); ctx.moveTo(x,0); ctx.lineTo(x,H); ctx.stroke(); }
+    for(let y=0;y<H;y+=40){ ctx.beginPath(); ctx.moveTo(0,y); ctx.lineTo(W,y); ctx.stroke(); }
+
+    // Floating code chars
+    floatChars.forEach(c => {
+      c.y += c.vy;
+      if(c.y < -0.05) { c.y = 1.05; c.x = Math.random(); }
+      c.a = 0.2 + 0.3*Math.abs(Math.sin(frame*0.02+c.size));
+      ctx.font = `${c.size}px 'Share Tech Mono', monospace`;
+      ctx.fillStyle = `rgba(${c.color},${c.a})`;
+      ctx.fillText(c.char, c.x*W, c.y*H);
+    });
+
+    // Terminal box
+    const bx = W*0.05, by = H*0.08, bw = W*0.9, bh = H*0.84;
+    ctx.fillStyle = 'rgba(0,5,15,0.7)';
+    ctx.strokeStyle = 'rgba(0,212,255,0.25)';
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.roundRect(bx,by,bw,bh,8);
+    ctx.fill(); ctx.stroke();
+
+    // Terminal header
+    ctx.fillStyle = 'rgba(0,212,255,0.08)';
+    ctx.beginPath();
+    ctx.roundRect(bx,by,bw,32,{upperLeft:8,upperRight:8,lowerLeft:0,lowerRight:0});
+    ctx.fill();
+
+    // Dots
+    [[bx+16,'#ff5f57'],[bx+36,'#ffbd2e'],[bx+56,'#28c840']].forEach(([x,col]) => {
+      ctx.beginPath(); ctx.arc(x,by+16,6,0,Math.PI*2);
+      ctx.fillStyle=col; ctx.fill();
+    });
+
+    ctx.font = `${Math.max(9,W*0.014)}px 'Share Tech Mono', monospace`;
+    ctx.fillStyle='rgba(0,212,255,0.5)';
+    ctx.fillText('NEXUS DEV — TERMINAL v3.0', bx+80, by+20);
+
+    // Code lines
+    const lineH = Math.max(16,H*0.055);
+    const startY = by+50;
+    const fontSize = Math.max(9,W*0.013);
+    ctx.font = `${fontSize}px 'Share Tech Mono', monospace`;
+
+    displayedLines.forEach((line, i) => {
+      const y = startY + i*lineH;
+      if(y > by+bh-10) return;
+      // Color by content
+      let color = 'rgba(180,230,255,0.85)';
+      if(line.startsWith('>')) color = 'rgba(0,212,255,0.9)';
+      if(line.includes('✓')) color = 'rgba(40,200,100,0.9)';
+      if(line.includes('🚀')) color = 'rgba(255,220,0,0.9)';
+      if(line.includes('NEXUS DEV')) color = 'rgba(200,150,255,0.9)';
+      ctx.fillStyle = color;
+      ctx.fillText(line, bx+20, y);
+    });
+
+    // Cursor on current typing line
+    if(currentLine < codeLines.length){
+      const y = startY + displayedLines.length * lineH;
+      if(y < by+bh-10){
+        const partial = codeLines[currentLine].substring(0,charIdx);
+        ctx.fillStyle='rgba(0,212,255,0.8)';
+        ctx.fillText(partial, bx+20, y);
+        // cursor
+        const tw = ctx.measureText(partial).width;
+        if(Math.floor(frame*0.06)%2===0){
+          ctx.fillStyle='rgba(0,212,255,0.9)';
+          ctx.fillRect(bx+20+tw, y-fontSize+2, 8, fontSize+2);
+        }
+      }
+    }
+
+    requestAnimationFrame(draw);
+  }
+  draw();
+
+  // Type characters
+  function typeChar(){
+    if(currentLine >= codeLines.length){
+      setTimeout(() => {
+        displayedLines = []; currentLine = 0; charIdx = 0;
+        typeChar();
+      }, 2500);
+      return;
+    }
+    if(charIdx < codeLines[currentLine].length){
+      charIdx++;
+      setTimeout(typeChar, 30 + Math.random()*40);
+    } else {
+      displayedLines.push(codeLines[currentLine]);
+      currentLine++;
+      charIdx = 0;
+      // Scroll if too many lines
+      const maxLines = Math.floor((canvas.offsetHeight*0.84) / Math.max(16,canvas.offsetHeight*0.055));
+      if(displayedLines.length > maxLines-2) displayedLines.shift();
+      setTimeout(typeChar, 150 + Math.random()*200);
+    }
+  }
+  setTimeout(typeChar, 600);
+})();
+
+// ===== SCROLL REVEALS =====
+const revealEls = document.querySelectorAll('.reveal');
+const tlItems = document.querySelectorAll('.tl-item');
+
+function checkReveal(){
+  const vh = window.innerHeight;
+  revealEls.forEach(el => {
+    const rect = el.getBoundingClientRect();
+    if(rect.top < vh*0.88) el.classList.add('visible');
+  });
+  tlItems.forEach(el => {
+    const rect = el.getBoundingClientRect();
+    if(rect.top < vh*0.85) el.classList.add('visible');
+  });
+}
+window.addEventListener('scroll', checkReveal, {passive:true});
+checkReveal();
+
+// ===== STATS COUNTER =====
+function animateCount(el){
+  const target = +el.dataset.target;
+  let current = 0;
+  const inc = target/60;
+  const timer = setInterval(() => {
+    current = Math.min(current+inc, target);
+    el.textContent = Math.floor(current) + (el.dataset.target==='98'?'%':'+');
+    if(current>=target) clearInterval(timer);
+  }, 25);
+}
+
+const statNums = document.querySelectorAll('.stat-num[data-target]');
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => { if(e.isIntersecting){ animateCount(e.target); observer.unobserve(e.target); } });
+},{threshold:0.5});
+statNums.forEach(el => observer.observe(el));
+
+// ===== AI CHAT =====
+(function(){
+  const chatBody = document.getElementById('chatBody');
+  const chatInput = document.getElementById('chatInput');
+  const chatSend = document.getElementById('chatSend');
+  const typingDots = document.getElementById('typingDots');
+
+  const knowledge = {
+    harga: 'Harga website kami mulai dari Rp 500.000 - Rp 10.000.000+ tergantung kompleksitas. Hubungi kami di +62 896-1299-0744 untuk penawaran khusus! 💬',
+    lama: 'Proses pembuatan website biasanya 3-14 hari kerja tergantung jenis website. Landing page bisa selesai dalam 3-5 hari!',
+    bayar: 'Kami menerima pembayaran via Transfer Bank (BCA, Mandiri, BRI), GoPay, OVO, dan Dana. Bisa DP 50% di awal!',
+    revisi: 'Kami memberikan revisi GRATIS hingga Anda puas 100%. Kepuasan klien adalah prioritas utama kami.',
+    teknologi: 'Kami menggunakan teknologi terkini: React, Next.js, WordPress, PHP Laravel, Node.js, dan berbagai platform modern lainnya.',
+    seo: 'Ya! Semua website kami sudah dioptimasi untuk SEO, termasuk meta tags, sitemap, kecepatan loading, dan mobile-friendly.',
+    domain: 'Kami bisa membantu setup domain dan hosting. Bisa pakai domain baru atau yang sudah ada.',
+    garansi: 'Kami memberikan garansi 3 bulan maintenance gratis setelah website live!',
+    ai: 'Website Anda bisa dilengkapi dengan AI Chatbot yang pintar untuk melayani pelanggan 24/7 otomatis!',
+    portofolio: 'Kami telah membuat 150+ website untuk berbagai bisnis. Hubungi kami untuk melihat portofolio lengkap!',
+    wa: 'Hubungi kami langsung di WhatsApp: +62 896-1299-0744. Kami fast response! 🚀',
+  };
+
+  const defaultReply = 'Pertanyaan bagus! Untuk informasi lebih detail, silakan hubungi tim kami langsung di WhatsApp: +62 896-1299-0744. Kami siap membantu Anda! 😊';
+
+  function getReply(text){
+    const t = text.toLowerCase();
+    for(const [key, val] of Object.entries(knowledge)){
+      const synonyms = {
+        harga:['harga','biaya','berapa','tarif','budget','murah','mahal','cost'],
+        lama:['lama','berapa hari','waktu','cepat','proses','kapan selesai'],
+        bayar:['bayar','payment','transfer','dp','cicil','metode'],
+        revisi:['revisi','edit','ubah','ganti','tidak suka'],
+        teknologi:['teknologi','tech','react','wordpress','php','framework','pakai apa'],
+        seo:['seo','google','ranking','pencarian','search'],
+        domain:['domain','hosting','server'],
+        garansi:['garansi','jaminan','after','pasca'],
+        ai:['ai','chatbot','bot','artificial','pintar','otomatis'],
+        portofolio:['portofolio','contoh','karya','hasil','sample'],
+        wa:['wa','whatsapp','kontak','hubungi','chat'],
+      };
+      const keys = synonyms[key] || [key];
+      if(keys.some(k => t.includes(k))) return val;
+    }
+    return defaultReply;
+  }
+
+  function addMsg(text, type){
+    const div = document.createElement('div');
+    div.className = `msg msg-${type}`;
+    div.innerHTML = text;
+    chatBody.insertBefore(div, typingDots);
+    setTimeout(() => div.classList.add('visible'), 50);
+    chatBody.scrollTop = chatBody.scrollHeight;
+  }
+
+  function sendMsg(){
+    const text = chatInput.value.trim();
+    if(!text) return;
+    chatInput.value = '';
+    addMsg(text, 'user');
+    typingDots.classList.add('show');
+    chatBody.scrollTop = chatBody.scrollHeight;
+    setTimeout(() => {
+      typingDots.classList.remove('show');
+      addMsg(getReply(text), 'bot');
+    }, 1000 + Math.random()*800);
+  }
+
+  chatSend.addEventListener('click', sendMsg);
+  chatInput.addEventListener('keydown', e => { if(e.key==='Enter') sendMsg(); });
+
+  // Demo questions auto
+  const demos = [
+    {q:'Berapa harga buat website?', delay:2500},
+    {q:'Berapa lama proses pembuatannya?', delay:6000},
+  ];
+  demos.forEach(d => {
+    setTimeout(() => {
+      if(chatBody.querySelectorAll('.msg-user').length === 0){
+        chatInput.value = d.q;
+        sendMsg();
+      }
+    }, d.delay);
+  });
+})();
+</script>
+</body>
+</html>
+
